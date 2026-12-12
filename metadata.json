@@ -1,0 +1,10 @@
+{
+  "name": "Undangan Studio",
+  "description": "Platform pembuat undangan digital multi-acara dengan kustomisasi klien, manajemen tamu, musik latar, dan buku ucapan.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
