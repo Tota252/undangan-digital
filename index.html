@@ -729,7 +729,7 @@
       .inv-body-container {
         max-width: 960px;
         margin: -28px auto 0;
-        padding: 0 16px 104px;
+        padding: 0 16px 124px;
         position: relative;
         z-index: 5;
         display: flex;
@@ -742,6 +742,50 @@
         border: 1px solid;
         padding: 32px 22px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        scroll-margin-top: 76px;
+      }
+
+      .inv-top-nav {
+        display: none;
+        position: sticky;
+        top: 0;
+        z-index: 45;
+        border-bottom: 1px solid;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      }
+
+      .inv-top-nav-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        height: 60px;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .inv-top-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .inv-top-nav-btn {
+        background: transparent;
+        border: none;
+        padding: 8px 13px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.16s ease, color 0.16s ease;
       }
 
       .couple-grid {
@@ -794,29 +838,98 @@
         align-items: start;
       }
 
+      .wishes-carousel-viewport {
+        overflow: hidden;
+        width: 100%;
+        border-radius: 20px;
+      }
+
+      .wishes-carousel-track {
+        display: flex;
+        width: 100%;
+        will-change: transform;
+      }
+
+      .wishes-slide {
+        flex: 0 0 100%;
+        min-width: 100%;
+        padding: 24px;
+        border-radius: 20px;
+        border: 1px solid;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 224px;
+      }
+
+      .wishes-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+
+      .wishes-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        transition: width 0.22s ease, opacity 0.22s ease, background-color 0.22s ease;
+      }
+
+      .wishes-progress-track {
+        height: 3px;
+        width: 100%;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 12px;
+      }
+
+      @keyframes wishSlideProgress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .wishes-progress-fill {
+        height: 100%;
+        width: 100%;
+        transform-origin: left center;
+        animation: wishSlideProgress 3s linear infinite;
+      }
+
       .bottom-nav {
         position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 40;
-        border-top: 1px solid;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.06);
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 560px;
+        z-index: 45;
+        border: 1.5px solid;
+        border-radius: 20px;
+        padding: 6px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
       }
 
       .bottom-nav-inner {
-        max-width: 560px;
-        margin: 0 auto;
-        height: 64px;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
       }
 
       .bottom-nav-btn {
-        background: none;
+        background: transparent;
         border: none;
+        border-radius: 14px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -826,8 +939,9 @@
         font-weight: 600;
         cursor: pointer;
         position: relative;
-        min-height: 44px;
-        transition: transform 0.14s ease, color 0.16s ease;
+        min-height: 52px;
+        padding: 6px 4px;
+        transition: transform 0.14s ease, color 0.16s ease, background-color 0.16s ease;
       }
 
       .bottom-nav-btn:active {
@@ -836,18 +950,18 @@
 
       .music-fab {
         position: fixed;
-        bottom: 80px;
+        bottom: 92px;
         right: 18px;
-        z-index: 40;
+        z-index: 45;
         width: 48px;
         height: 48px;
         border-radius: 999px;
-        border: 1px solid;
+        border: 1.5px solid;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
         transition: transform 0.16s ease;
       }
 
@@ -991,6 +1105,12 @@
         }
         .hero-panel {
           padding: 36px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .inv-top-nav {
+          display: block;
         }
       }
 
@@ -1641,6 +1761,9 @@
           checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
           clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
           external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+          chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+          chevronRight: '<path d="m9 18 6-6-6-6"/>',
+          quote: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
         };
         return `<span class="ico" aria-hidden="true"><svg ${p}>${paths[name] || ''}</svg></span>`;
       }
@@ -3653,6 +3776,9 @@
         let activeNav = 'profil';
         let audioEl = null;
         let countdownTimer = null;
+        let wishesSlideTimer = null;
+        let currentWishSlide = 0;
+        let isWishesPaused = false;
         let rafId = null;
         let autoScrollActive = false;
 
@@ -3690,6 +3816,7 @@
         cleanupCurrentView = () => {
           stopAutoScroll();
           if (countdownTimer) clearInterval(countdownTimer);
+          if (wishesSlideTimer) clearInterval(wishesSlideTimer);
           if (audioEl) {
             audioEl.pause();
             audioEl = null;
@@ -3753,49 +3880,224 @@
         }
 
         function renderWishesFeed() {
+          if (wishesSlideTimer) {
+            clearInterval(wishesSlideTimer);
+            wishesSlideTimer = null;
+          }
           const feed = document.getElementById('wishes-feed');
           const countEl = document.getElementById('wishes-count');
           const wishes = event.wishes || [];
           if (countEl) countEl.textContent = `${wishes.length} Ucapan`;
           if (!feed) return;
+
           if (wishes.length === 0) {
-            feed.innerHTML = `<p style="font-size:13px;color:${theme.muted};text-align:center;padding:28px 0;">Belum ada ucapan. Jadilah yang pertama menulis doa restu untuk acara ini.</p>`;
+            feed.innerHTML = `
+              <div class="wishes-slide" style="background:${theme.bg};border-color:${theme.border};align-items:center;justify-content:center;text-align:center;">
+                <span style="color:${theme.accent};opacity:0.7;">${icon('message', 28)}</span>
+                <p style="font-size:13px;color:${theme.muted};max-width:300px;line-height:1.6;">
+                  Belum ada ucapan selamat. Jadilah tamu pertama yang menulis doa restu untuk acara ini.
+                </p>
+              </div>
+            `;
             return;
           }
-          feed.innerHTML = wishes
-            .map((w) => {
-              const initial = (w.guestName || 'T').trim().charAt(0).toUpperCase();
-              return `
-              <article style="padding:16px 0;border-bottom:1px solid ${theme.border};display:flex;gap:12px;align-items:flex-start;">
-                <span style="width:36px;height:36px;border-radius:11px;background:${
-                  theme.surfaceAlt
-                };border:1px solid ${theme.border};color:${
-                theme.primary
-              };display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;margin-top:2px;">${esc(
-                initial
-              )}</span>
-                <div style="flex:1;min-width:0;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-                    <h3 style="font-family:${headingFont};font-size:20px;font-weight:600;color:${
-                theme.primary
-              };">${esc(w.guestName)}</h3>
-                    <span class="tabular-nums" style="font-size:11px;color:${theme.muted};">${esc(
-                new Intl.DateTimeFormat('id-ID', {
-                  day: 'numeric',
-                  month: 'short',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                }).format(new Date(w.createdAt))
-              )}</span>
+
+          const hasLoop = wishes.length > 1;
+          const slidesData = hasLoop ? [...wishes, wishes[0]] : wishes;
+          currentWishSlide = 0;
+
+          const renderSlideCard = (w) => {
+            const initial = (w.guestName || 'T').trim().charAt(0).toUpperCase();
+            return `
+              <article class="wishes-slide" style="background:${theme.bg};border-color:${theme.border};">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                  <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                    <span style="width:42px;height:42px;border-radius:13px;background:${
+                      theme.primary
+                    };color:${
+              theme.buttonText
+            };display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;">${esc(
+              initial
+            )}</span>
+                    <div style="min-width:0;">
+                      <h3 style="font-family:${headingFont};font-size:22px;font-weight:600;color:${
+              theme.primary
+            };white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(
+              w.guestName
+            )}</h3>
+                      <span class="tabular-nums" style="font-size:11px;color:${theme.muted};">${esc(
+              new Intl.DateTimeFormat('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+              }).format(new Date(w.createdAt))
+            )}</span>
+                    </div>
                   </div>
-                  <p style="font-size:14px;line-height:1.6;color:${theme.text};">${esc(
-                w.message
-              )}</p>
+                  <span style="color:${theme.accent};opacity:0.45;">${icon('quote', 22)}</span>
+                </div>
+
+                <p style="font-size:15px;line-height:1.7;color:${
+                  theme.text
+                };font-style:italic;word-break:break-word;">"${esc(w.message)}"</p>
+
+                <div class="wishes-progress-track" style="background:${theme.border};">
+                  ${
+                    hasLoop
+                      ? `<div class="wishes-progress-fill" style="background:${theme.primary};"></div>`
+                      : `<div style="height:100%;width:100%;background:${theme.primary};opacity:0.45;"></div>`
+                  }
                 </div>
               </article>
             `;
-            })
-            .join('');
+          };
+
+          feed.innerHTML = `
+            <div class="wishes-carousel-viewport" id="wishes-viewport">
+              <div class="wishes-carousel-track" id="wishes-track">
+                ${slidesData.map(renderSlideCard).join('')}
+              </div>
+            </div>
+            ${
+              hasLoop
+                ? `<div class="wishes-dots" id="wishes-dots">
+                    ${wishes
+                      .map(
+                        (_, idx) => `
+                      <button type="button" class="wishes-dot" data-wish-dot="${idx}" aria-label="Ucapan ${
+                          idx + 1
+                        }" style="width:${idx === 0 ? '22px' : '8px'};background:${
+                          idx === 0 ? theme.primary : theme.border
+                        };"></button>`
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
+          `;
+
+          if (!hasLoop) return;
+
+          const track = document.getElementById('wishes-track');
+          const viewport = document.getElementById('wishes-viewport');
+          const dots = feed.querySelectorAll('[data-wish-dot]');
+          let isTransitioning = false;
+
+          function updateDots(activeIdx) {
+            const normIdx = activeIdx % wishes.length;
+            dots.forEach((d, idx) => {
+              const active = idx === normIdx;
+              d.style.width = active ? '22px' : '8px';
+              d.style.background = active ? theme.primary : theme.border;
+            });
+          }
+
+          function restartProgressAnim() {
+            feed.querySelectorAll('.wishes-progress-fill').forEach((bar) => {
+              bar.style.animation = 'none';
+              void bar.offsetWidth;
+              bar.style.animation = isWishesPaused
+                ? 'none'
+                : 'wishSlideProgress 3s linear infinite';
+            });
+          }
+
+          function goToSlide(nextIdx, animate = true) {
+            if (!track) return;
+            currentWishSlide = nextIdx;
+            track.style.transition = animate
+              ? 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)'
+              : 'none';
+            track.style.transform = `translateX(-${currentWishSlide * 100}%)`;
+            updateDots(currentWishSlide);
+            restartProgressAnim();
+          }
+
+          function slideNextLeft() {
+            if (!track || isTransitioning) return;
+            isTransitioning = true;
+            const nextIdx = currentWishSlide + 1;
+            goToSlide(nextIdx, true);
+
+            if (nextIdx >= wishes.length) {
+              setTimeout(() => {
+                if (!track) return;
+                goToSlide(0, false);
+                isTransitioning = false;
+              }, 560);
+            } else {
+              setTimeout(() => {
+                isTransitioning = false;
+              }, 560);
+            }
+          }
+
+          function slidePrev() {
+            if (!track || isTransitioning) return;
+            if (currentWishSlide === 0) {
+              goToSlide(wishes.length, false);
+              void track.offsetWidth;
+              goToSlide(wishes.length - 1, true);
+            } else {
+              goToSlide(currentWishSlide - 1, true);
+            }
+          }
+
+          function startSlideTimer() {
+            if (wishesSlideTimer) clearInterval(wishesSlideTimer);
+            wishesSlideTimer = setInterval(() => {
+              if (!isWishesPaused) slideNextLeft();
+            }, 3000);
+          }
+
+          dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+              const targetIdx = Number(dot.getAttribute('data-wish-dot'));
+              goToSlide(targetIdx, true);
+              startSlideTimer();
+            });
+          });
+
+          document.getElementById('btn-wish-prev')?.addEventListener('click', () => {
+            slidePrev();
+            startSlideTimer();
+          });
+          document.getElementById('btn-wish-next')?.addEventListener('click', () => {
+            slideNextLeft();
+            startSlideTimer();
+          });
+
+          viewport?.addEventListener('mouseenter', () => {
+            isWishesPaused = true;
+            restartProgressAnim();
+          });
+          viewport?.addEventListener('mouseleave', () => {
+            isWishesPaused = false;
+            restartProgressAnim();
+            startSlideTimer();
+          });
+          viewport?.addEventListener(
+            'touchstart',
+            () => {
+              isWishesPaused = true;
+              restartProgressAnim();
+            },
+            { passive: true }
+          );
+          viewport?.addEventListener(
+            'touchend',
+            () => {
+              isWishesPaused = false;
+              restartProgressAnim();
+              startSlideTimer();
+            },
+            { passive: true }
+          );
+
+          isWishesPaused = false;
+          startSlideTimer();
         }
 
         function drawInvitation() {
@@ -3904,6 +4206,24 @@
 
           appRoot.innerHTML = `
             <div style="background:${theme.bg};color:${theme.text};min-height:100vh;">
+              <nav class="inv-top-nav" aria-label="Navigasi Undangan Desktop" style="background:${
+                theme.surface
+              };border-color:${theme.border};">
+                <div class="inv-top-nav-inner">
+                  <span style="font-family:${headingFont};font-size:21px;font-weight:600;color:${
+            theme.primary
+          };white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px;">${esc(
+            headlineDisplay
+          )}</span>
+                  <div class="inv-top-nav-links">
+                    <button type="button" class="inv-top-nav-btn" data-nav="profil"></button>
+                    <button type="button" class="inv-top-nav-btn" data-nav="waktu-lokasi"></button>
+                    <button type="button" class="inv-top-nav-btn" data-nav="amplop"></button>
+                    <button type="button" class="inv-top-nav-btn" data-nav="ucapan"></button>
+                  </div>
+                </div>
+              </nav>
+
               <header class="inv-masthead" style="background:${theme.surfaceAlt};">
                 <img src="${esc(mainPhoto)}" alt="${esc(headlineDisplay)}" />
                 <div style="position:absolute;inset:0;background:linear-gradient(to top, ${
@@ -4223,13 +4543,31 @@
                     </form>
 
                     <div>
-                      <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid ${
+                      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid ${
                         theme.border
                       };font-size:12px;font-weight:600;color:${theme.muted};">
-                        <span>Catatan Doa & Ucapan</span>
-                        <span id="wishes-count" class="tabular-nums">0 Ucapan</span>
+                        <span>Slideshow Doa & Ucapan (3 Detik)</span>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <span id="wishes-count" class="tabular-nums">0 Ucapan</span>
+                          <button type="button" id="btn-wish-prev" aria-label="Ucapan Sebelumnya" style="width:28px;height:28px;border-radius:8px;border:1px solid ${
+                            theme.border
+                          };background:${theme.bg};color:${
+            theme.primary
+          };display:inline-flex;align-items:center;justify-content:center;cursor:pointer;">${icon(
+            'chevronLeft',
+            15
+          )}</button>
+                          <button type="button" id="btn-wish-next" aria-label="Ucapan Berikutnya" style="width:28px;height:28px;border-radius:8px;border:1px solid ${
+                            theme.border
+                          };background:${theme.bg};color:${
+            theme.primary
+          };display:inline-flex;align-items:center;justify-content:center;cursor:pointer;">${icon(
+            'chevronRight',
+            15
+          )}</button>
+                        </div>
                       </div>
-                      <div id="wishes-feed" style="max-height:420px;overflow-y:auto;padding-right:4px;"></div>
+                      <div id="wishes-feed"></div>
                     </div>
                   </div>
                 </section>
@@ -4237,13 +4575,13 @@
 
               ${
                 event.details?.musicUrl
-                  ? `<button type="button" id="music-fab" class="music-fab" style="background:${theme.surface};border-color:${theme.border};color:${theme.primary};" title="Putar / Jeda Musik"></button>`
+                  ? `<button type="button" id="music-fab" class="music-fab" style="background:${theme.surface};border-color:${theme.primary};color:${theme.primary};" title="Putar / Jeda Musik"></button>`
                   : ''
               }
 
               <nav class="bottom-nav" aria-label="Navigasi Undangan" style="background:${
                 theme.surface
-              };border-color:${theme.border};">
+              };border-color:${theme.primary};">
                 <div class="bottom-nav-inner">
                   <button type="button" class="bottom-nav-btn" data-nav="profil"></button>
                   <button type="button" class="bottom-nav-btn" data-nav="waktu-lokasi"></button>
@@ -4286,7 +4624,7 @@
             updateMusicFab();
           });
 
-          document.querySelectorAll('.bottom-nav-btn').forEach((btn) => {
+          document.querySelectorAll('.bottom-nav-btn, .inv-top-nav-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               stopAutoScroll();
               activeNav = btn.getAttribute('data-nav');
@@ -4341,14 +4679,22 @@
             const id = btn.getAttribute('data-nav');
             const tab = NAV_TABS[id] || { label: id, icon: 'sparkles' };
             const active = id === activeNav;
-            btn.style.color = active ? theme.primary : theme.muted;
-            btn.innerHTML = `${
-              active
-                ? `<span style="position:absolute;top:0;left:22%;right:22%;height:2.5px;background:${theme.primary};border-radius:0 0 999px 999px;"></span>`
-                : ''
-            }${icon(tab.icon, 19)}<span style="font-size:11px;line-height:1;">${esc(
+            btn.style.background = active ? theme.primary : 'transparent';
+            btn.style.color = active ? theme.buttonText : theme.text;
+            btn.style.opacity = active ? '1' : '0.78';
+            btn.style.boxShadow = active ? '0 4px 12px rgba(0, 0, 0, 0.16)' : 'none';
+            btn.innerHTML = `${icon(tab.icon, 19)}<span style="font-size:11px;line-height:1;">${esc(
               tab.label
             )}</span>`;
+          });
+          document.querySelectorAll('.inv-top-nav-btn').forEach((btn) => {
+            const id = btn.getAttribute('data-nav');
+            const tab = NAV_TABS[id] || { label: id, icon: 'sparkles' };
+            const active = id === activeNav;
+            btn.style.background = active ? theme.primary : 'transparent';
+            btn.style.color = active ? theme.buttonText : theme.text;
+            btn.style.opacity = active ? '1' : '0.8';
+            btn.innerHTML = `${icon(tab.icon, 15)}<span>${esc(tab.label)}</span>`;
           });
         }
 
