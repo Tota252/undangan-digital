@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -674,6 +674,217 @@
         padding: 18px;
         position: relative;
         overflow: hidden;
+      }
+
+      /* Full-bleed Wedding Cover (Reference: ss7.png) */
+      .wed-cover-screen {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: hidden;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        background: #141210;
+      }
+
+      .wed-cover-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        display: block;
+        transform-origin: center;
+        animation: coverKenBurns 22s ease-in-out infinite alternate;
+      }
+
+      .wed-cover-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .wed-cover-vignette {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: radial-gradient(circle at 50% 40%, transparent 25%, rgba(0, 0, 0, 0.42) 100%);
+        pointer-events: none;
+      }
+
+      .wed-cover-frame {
+        position: absolute;
+        inset: 14px;
+        bottom: 0;
+        z-index: 2;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-bottom: none;
+        border-radius: 30px 30px 0 0;
+        pointer-events: none;
+      }
+
+      .wed-cover-inner {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 720px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 58px 28px 34px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+        color: #ffffff;
+        animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .wed-cover-kicker {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+      }
+
+      .wed-cover-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        margin: auto 0;
+        padding: 20px 0;
+      }
+
+      .wed-cover-name {
+        font-family: 'Pinyon Script', 'Cormorant Garamond', Georgia, cursive;
+        font-size: clamp(3.1rem, 11vw, 5.2rem);
+        font-weight: 400;
+        line-height: 1.05;
+        color: #ffffff;
+        text-shadow: 0 4px 22px rgba(0, 0, 0, 0.52), 0 1px 4px rgba(0, 0, 0, 0.45);
+        letter-spacing: 0.01em;
+      }
+
+      .wed-cover-amp {
+        font-family: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(1.5rem, 4vw, 2.1rem);
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.72);
+        margin: 2px 0;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      }
+
+      .wed-cover-date {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.94);
+        margin-top: 28px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+      }
+
+      .wed-cover-guest {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.82);
+        margin-bottom: 10px;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+      }
+
+      .wed-cover-guest strong {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: #ffffff;
+        letter-spacing: 0.02em;
+      }
+
+      .wed-cover-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding-bottom: 4px;
+      }
+
+      .wed-cover-open-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 50px;
+        padding: 13px 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #ffffff;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+        transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .wed-cover-open-btn:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.72);
+      }
+
+      .wed-cover-open-btn:active {
+        transform: scale(0.98);
+      }
+
+      .wed-cover-lang-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-size: 12.5px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+      }
+
+      .wed-lang-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        font-size: 12.5px;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        color: rgba(255, 255, 255, 0.65);
+        font-weight: 500;
+        transition: color 0.16s ease;
+      }
+
+      .wed-lang-btn.active {
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .wed-lang-btn:hover {
+        color: #ffffff;
       }
 
       .inv-cover-ambient {
@@ -4461,6 +4672,7 @@
             : event.details?.primaryName || cfg.label;
 
         let isOpened = false;
+        let coverLang = 'id';
         let isPlaying = false;
         let activeNav = 'profil';
         let audioEl = null;
@@ -4806,6 +5018,130 @@
             0.78
           )} 82%, ${theme.bg} 100%)`;
           const bankCardBg = `linear-gradient(135deg, ${theme.primary} 0%, ${theme.accent} 58%, ${theme.primary} 100%)`;
+
+          if (!isOpened && event.eventType === 'pernikahan') {
+            const groomName = event.details?.primaryName || 'Mempelai Pria';
+            const brideName = event.details?.secondaryName || 'Mempelai Wanita';
+            const dateObj = event.details?.eventDateTime
+              ? new Date(event.details.eventDateTime)
+              : null;
+            const hasValidDate = dateObj && !Number.isNaN(dateObj.getTime());
+            const dateLabel = hasValidDate
+              ? new Intl.DateTimeFormat(coverLang === 'en' ? 'en-US' : 'id-ID', {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })
+                  .format(dateObj)
+                  .toUpperCase()
+              : '';
+            const kickerText = coverLang === 'en' ? 'THE WEDDING' : 'PERNIKAHAN';
+            const openBtnText = coverLang === 'en' ? 'OPEN INVITATION' : 'BUKA UNDANGAN';
+            const hasCustomGuest = guestNameFromUrl && guestNameFromUrl !== 'Tamu Undangan';
+            const wedGradient = `linear-gradient(180deg, ${hexToRgba(
+              theme.primary,
+              0.38
+            )} 0%, ${hexToRgba(theme.primary, 0.14)} 34%, ${hexToRgba(
+              theme.primary,
+              0.56
+            )} 72%, rgba(10, 8, 7, 0.90) 100%)`;
+            const frostedBg = `linear-gradient(180deg, ${hexToRgba(
+              theme.primary,
+              0.36
+            )}, rgba(16, 14, 13, 0.56))`;
+
+            appRoot.innerHTML = `
+              <section class="wed-cover-screen" style="background:${theme.primary};">
+                <img class="wed-cover-photo" src="${esc(mainPhoto)}" alt="${esc(headlineDisplay)}" />
+                <div class="wed-cover-overlay" style="background:${wedGradient};"></div>
+                <div class="wed-cover-vignette"></div>
+                <div class="wed-cover-frame"></div>
+
+                <div class="wed-cover-inner">
+                  <p class="wed-cover-kicker">${esc(kickerText)}</p>
+
+                  <div class="wed-cover-center">
+                    <h1 class="wed-cover-name">${esc(groomName)}</h1>
+                    <span class="wed-cover-amp" aria-hidden="true">&amp;</span>
+                    <h2 class="wed-cover-name">${esc(brideName)}</h2>
+                    ${
+                      dateLabel
+                        ? `<p class="wed-cover-date">${esc(dateLabel)}</p>`
+                        : ''
+                    }
+                    ${
+                      expired
+                        ? `<div style="margin-top:16px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(8px);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">${
+                            coverLang === 'en' ? 'Event Concluded · Archive' : 'Acara Selesai · Arsip'
+                          }</div>`
+                        : ''
+                    }
+                  </div>
+
+                  <div class="wed-cover-actions">
+                    ${
+                      hasCustomGuest
+                        ? `<p class="wed-cover-guest">${
+                            coverLang === 'en' ? 'Dear' : 'Kepada Yth.'
+                          } <strong>${esc(guestNameFromUrl)}</strong></p>`
+                        : ''
+                    }
+                    <button type="button" id="btn-open-inv" class="wed-cover-open-btn" style="background:${frostedBg};">
+                      ${icon('mailOpen', 16)}
+                      <span>${esc(openBtnText)}</span>
+                    </button>
+
+                    <div class="wed-cover-lang-pill" style="background:${hexToRgba(
+                      theme.primary,
+                      0.28
+                    )};">
+                      <button type="button" class="wed-lang-btn ${
+                        coverLang === 'id' ? 'active' : ''
+                      }" data-cover-lang="id">Bahasa Indonesia</button>
+                      <span style="color:rgba(255,255,255,0.45);user-select:none;">·</span>
+                      <button type="button" class="wed-lang-btn ${
+                        coverLang === 'en' ? 'active' : ''
+                      }" data-cover-lang="en">English</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            `;
+
+            document.querySelectorAll('[data-cover-lang]').forEach((langBtn) => {
+              langBtn.addEventListener('click', () => {
+                const next = langBtn.getAttribute('data-cover-lang');
+                if (next && next !== coverLang) {
+                  coverLang = next;
+                  drawInvitation();
+                }
+              });
+            });
+
+            document.getElementById('btn-open-inv')?.addEventListener('click', () => {
+              isOpened = true;
+              if (event.details?.musicUrl) {
+                audioEl = new Audio(event.details.musicUrl);
+                audioEl.loop = true;
+                audioEl
+                  .play()
+                  .then(() => {
+                    isPlaying = true;
+                    updateMusicFab();
+                  })
+                  .catch(() => {
+                    isPlaying = false;
+                  });
+              }
+              drawInvitation();
+              setTimeout(() => {
+                document.getElementById('profil')?.scrollIntoView({ behavior: 'smooth' });
+                startSlowAutoScroll();
+              }, 140);
+            });
+            return;
+          }
 
           if (!isOpened) {
             appRoot.innerHTML = `
